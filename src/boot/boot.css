@@ -1,0 +1,185 @@
+/*
+ * L'avvio: una finestra su un pianeta, scritta già nella pagina, quindi visibile prima ancora che il programma sia
+ * caricato. Il sole sorge man mano che il caricamento avanza; alla fine la finestra si apre sulla stanza.
+ * Si muovono solo posizione, scala e opacità: le anima il browser per conto suo, anche mentre la scena si prepara.
+ */
+@property --opening {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
+}
+
+.boot {
+    --side: clamp(168px, 27vmin, 320px);
+    --level: 0;
+    --pace: 0.5s;
+    --glide: cubic-bezier(0.3, 0.1, 0.3, 1);
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    user-select: none;
+}
+
+/* I colori sono quelli dell'ultima sala vista: li scrive boot.ts, prima volta esclusa. */
+.boot__room {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--boot-top, #04060f), var(--boot-bottom, #111a33));
+}
+
+.boot__window {
+    position: relative;
+    width: var(--side);
+    height: var(--side);
+    border-radius: 24%;
+    box-shadow: 0 calc(var(--side) * 0.1) calc(var(--side) * 0.3) calc(var(--side) * -0.08) rgba(2, 6, 20, var(--boot-shade, 0.7));
+    animation: boot-window 0.6s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+.boot__view {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    background: linear-gradient(180deg, #060a1b, #0b1433 55%, #14275e 80%, #050a1b 92%);
+}
+
+.boot__view i {
+    position: absolute;
+}
+
+.boot__day {
+    inset: 0;
+    background: linear-gradient(180deg, #0b1740 0%, #1e44b4 42%, #5b9dff 68%, #a9d5ff 80%, #050a1b 92%);
+    opacity: var(--level);
+    transition: opacity var(--pace) var(--glide);
+}
+
+/* Il sole sta dietro al pianeta: sale e si accende insieme al livello. */
+.boot__sun {
+    left: -34%;
+    top: -41%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(closest-side, #fff 0 5%, #fff6e4 9%, rgba(255, 232, 192, 0.8) 15%, rgba(255, 226, 184, 0.42) 24%, rgba(214, 226, 255, 0.2) 38%, rgba(170, 205, 255, 0) 66%);
+    opacity: calc(0.2 + var(--level) * 0.8);
+    translate: 0 calc((1 - var(--level)) * 26%);
+    transition: translate var(--pace) var(--glide), opacity var(--pace) var(--glide);
+}
+
+/* Un cerchio appena più grande del pianeta, dietro di lui: ne spunta il filo di luce dell'atmosfera. */
+.boot__air,
+.boot__planet {
+    left: 50%;
+    top: 61%;
+    border-radius: 50%;
+}
+
+.boot__air {
+    width: 171%;
+    height: 171%;
+    margin: -1.8% 0 0 -85.5%;
+    background: radial-gradient(circle at 59% 0%, #fff 8%, rgba(178, 218, 255, 0.95) 20%, rgba(96, 152, 255, 0.4) 40%, rgba(70, 120, 240, 0) 58%);
+    opacity: calc(0.35 + var(--level) * 0.65);
+    transition: opacity var(--pace) var(--glide);
+}
+
+.boot__planet {
+    width: 167%;
+    height: 167%;
+    margin-left: -83.5%;
+    background: radial-gradient(circle at 57% 2%, #1a3272 0%, #0b1638 16%, #050a1b 34%);
+}
+
+.boot__line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 9vh;
+    margin: 0;
+    font: 500 14px "Onest Variable", "Segoe UI", sans-serif;
+    text-align: center;
+    color: var(--boot-ink, rgba(226, 236, 255, 0.72));
+    animation: boot-late 0.4s ease 3.2s both;
+}
+
+/* La finestra si allarga fino a superare lo schermo: ciò che c'era dipinto si dissolve e resta la stanza vera. */
+.boot--open {
+    pointer-events: none;
+}
+
+.boot--open .boot__room {
+    /* Un muro con un'apertura della stessa forma della finestra. */
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24'/%3E%3C/svg%3E"), linear-gradient(#000 0 0);
+    mask-size: var(--opening) var(--opening), auto;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-composite: exclude;
+    animation: boot-opening 0.9s cubic-bezier(0.65, 0, 0.25, 1) both;
+}
+
+.boot--open .boot__window {
+    box-shadow: none;
+    animation: boot-grow 0.9s cubic-bezier(0.65, 0, 0.25, 1) both;
+}
+
+.boot--open .boot__view {
+    animation: boot-fade 0.42s ease-in 0.08s both;
+}
+
+.boot--open .boot__line {
+    animation: boot-fade 0.2s ease both;
+}
+
+@keyframes boot-window {
+    from {
+        opacity: 0;
+        scale: 0.86;
+    }
+}
+
+@keyframes boot-late {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes boot-opening {
+    from {
+        --opening: var(--side);
+    }
+
+    to {
+        --opening: 130vmax;
+    }
+}
+
+@keyframes boot-grow {
+    to {
+        scale: var(--grow, 9);
+    }
+}
+
+@keyframes boot-fade {
+    to {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .boot__window {
+        animation: none;
+    }
+
+    .boot--open {
+        animation: boot-fade 0.25s ease both;
+    }
+
+    .boot--open * {
+        animation: none !important;
+        mask-image: none !important;
+    }
+}

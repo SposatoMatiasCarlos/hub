@@ -1,0 +1,172 @@
+/* La barra laterale: tre comandi fissi e, con una finestra aperta, le altre bolle a portata di clic. */
+.rail {
+    position: fixed;
+    left: 16px;
+    top: 0;
+    bottom: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 7px;
+    height: fit-content;
+    max-height: calc(100vh - 32px);
+    margin-block: auto;
+    border-radius: 24px;
+    background: linear-gradient(170deg, #ffffff, #eff2f6);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), 0 0 0 1px rgba(4, 10, 26, 0.06), 0 22px 46px -8px rgba(4, 10, 26, 0.5);
+}
+
+.rail__item {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    background: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.rail__item + .rail__item {
+    margin-top: 3px;
+}
+
+.rail__item:hover {
+    color: var(--ink);
+    background: rgba(21, 30, 48, 0.06);
+}
+
+.rail__item--active,
+.rail__item--active:hover {
+    color: var(--on-accent-strong);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent-strong) 82%, #fff), var(--accent-strong) 65%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        0 0 0 1px color-mix(in srgb, var(--accent-strong) 90%, #000),
+        0 6px 14px -4px color-mix(in srgb, var(--accent-strong) 60%, transparent);
+}
+
+.rail__item:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.rail .glyph {
+    width: 22px;
+    height: 22px;
+}
+
+/* Si apre in altezza insieme alla finestra: le icone non compaiono di colpo. */
+.rail__sections {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows 0.42s var(--glide), opacity 0.25s ease, visibility 0s 0.42s;
+}
+
+.rail__sections--open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition: grid-template-rows 0.42s var(--glide), opacity 0.3s ease 0.08s;
+}
+
+.rail__sections > div {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.rail__sections > div::after {
+    content: "";
+    display: block;
+    height: 1px;
+    margin: 8px 9px;
+    background: var(--line);
+}
+
+.rail__section {
+    border-radius: 16px;
+}
+
+.rail__section img {
+    width: 31px;
+    height: 31px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 2px rgba(21, 30, 48, 0.16));
+    transition: transform 0.22s var(--spring);
+}
+
+.rail__section:hover img {
+    transform: scale(1.12);
+}
+
+.rail__section.rail__item--active,
+.rail__section.rail__item--active:hover {
+    background: var(--accent-wash);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 62%, #fff);
+}
+
+/* Il nome accanto alla voce: con sole icone altrimenti si va a memoria. */
+.rail__name {
+    position: absolute;
+    left: calc(100% + 14px);
+    top: 50%;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 550;
+    white-space: nowrap;
+    color: #fff;
+    pointer-events: none;
+    background: #1b2230;
+    box-shadow: 0 8px 20px -4px rgba(4, 10, 26, 0.5);
+    opacity: 0;
+    transform: translate(-6px, -50%);
+    transition: opacity 0.14s ease, transform 0.18s var(--glide);
+}
+
+.rail__item:hover .rail__name,
+.rail__item:focus-visible .rail__name {
+    opacity: 1;
+    transform: translate(0, -50%);
+}
+
+/* Il nome esce dalla barra: il contenitore che si apre in altezza lo taglierebbe. */
+.rail__sections--settled > div {
+    overflow: visible;
+}
+
+@media (max-width: 720px) {
+    .rail {
+        left: 0;
+        right: 0;
+        top: auto;
+        bottom: 12px;
+        flex-direction: row;
+        width: fit-content;
+        margin-inline: auto;
+    }
+
+    .rail__item + .rail__item {
+        margin: 0 0 0 3px;
+    }
+
+    .rail__sections,
+    .rail__name {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rail__sections,
+    .rail__sections--open {
+        transition: none;
+    }
+}

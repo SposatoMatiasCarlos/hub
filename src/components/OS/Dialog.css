@@ -1,0 +1,197 @@
+.dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    color: var(--ink);
+    background: rgba(9, 14, 26, 0.5);
+    animation: dialog-fade 0.16s ease;
+}
+
+.dialog__card {
+    display: flex;
+    flex-direction: column;
+    width: min(480px, 100%);
+    max-height: min(86vh, 780px);
+    overflow: hidden;
+    border-radius: 24px;
+    outline: 0;
+    background: linear-gradient(180deg, #ffffff, #f8f9fb);
+    box-shadow:
+        inset 0 1.5px 0 #fff,
+        0 0 0 1px rgba(21, 30, 48, 0.08),
+        0 40px 90px -10px rgba(4, 10, 26, 0.55);
+    animation: dialog-pop 0.26s var(--glide);
+}
+
+.dialog__card--wide {
+    width: min(780px, 100%);
+}
+
+.dialog__card--xl {
+    width: min(1120px, 100%);
+    max-height: min(92vh, 980px);
+}
+
+.dialog__head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 18px 10px 26px;
+}
+
+.dialog__head h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.018em;
+}
+
+.dialog__close {
+    width: 34px;
+    height: 34px;
+}
+
+.dialog__body {
+    flex: 1;
+    min-height: 0;
+    padding: 6px 26px 20px;
+    overflow-y: auto;
+    font-size: 15px;
+    line-height: 1.5;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(21, 30, 48, 0.22) transparent;
+}
+
+.dialog__body p {
+    margin: 0 0 10px;
+}
+
+.dialog__body a {
+    color: inherit;
+}
+
+.dialog__body ol {
+    margin: 0 0 12px;
+    padding-left: 20px;
+}
+
+.dialog__body li {
+    margin-bottom: 6px;
+}
+
+.dialog__actions {
+    display: flex;
+    flex: none;
+    justify-content: flex-end;
+    gap: 9px;
+    padding: 14px 26px 18px;
+    border-top: 1px solid var(--line);
+    background: var(--ground);
+}
+
+.dialog__actions--split {
+    justify-content: space-between;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    font-weight: 550;
+    color: var(--ink-soft);
+}
+
+.field input,
+.field select,
+.link-form input,
+.content-mix input {
+    border: 0;
+    border-radius: 12px;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 450;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgba(21, 30, 48, 0.15), inset 0 1px 2px rgba(21, 30, 48, 0.07);
+    transition: box-shadow 0.12s ease;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    height: 42px;
+    padding: 0 13px;
+    font-size: 15px;
+}
+
+.field input:hover,
+.field select:hover,
+.link-form input:hover,
+.content-mix input:hover {
+    box-shadow: inset 0 0 0 1px rgba(21, 30, 48, 0.26), inset 0 1px 2px rgba(21, 30, 48, 0.07);
+}
+
+.field input:focus,
+.field select:focus,
+.link-form input:focus,
+.content-mix input:focus {
+    outline: 0;
+    box-shadow: inset 0 0 0 1.5px var(--accent-strong), 0 0 0 4px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+}
+
+.form-error {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--danger-ink);
+}
+
+.properties {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 9px 18px;
+    margin: 0;
+    font-size: 14px;
+}
+
+.properties dt {
+    color: var(--ink-soft);
+}
+
+.properties dd {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@keyframes dialog-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes dialog-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.96) translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dialog,
+    .dialog__card {
+        animation: none;
+    }
+}

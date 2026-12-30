@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <defs>
+        <clipPath id="window">
+            <rect width="100" height="100" rx="24"/>
+        </clipPath>
+        <linearGradient id="day" x2="0" y2="1">
+            <stop stop-color="#0b1740"/>
+            <stop offset=".42" stop-color="#1e44b4"/>
+            <stop offset=".68" stop-color="#5b9dff"/>
+            <stop offset=".8" stop-color="#a9d5ff"/>
+            <stop offset=".92" stop-color="#050a1b"/>
+        </linearGradient>
+        <radialGradient id="sun">
+            <stop offset=".05" stop-color="#fff"/>
+            <stop offset=".09" stop-color="#fff6e4"/>
+            <stop offset=".15" stop-color="#ffe8c0" stop-opacity=".8"/>
+            <stop offset=".24" stop-color="#ffe2b8" stop-opacity=".42"/>
+            <stop offset=".38" stop-color="#d6e2ff" stop-opacity=".2"/>
+            <stop offset=".66" stop-color="#aacdff" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="air" cx=".59" cy="0" r="1.16">
+            <stop offset=".08" stop-color="#fff"/>
+            <stop offset=".2" stop-color="#b2daff" stop-opacity=".95"/>
+            <stop offset=".4" stop-color="#6098ff" stop-opacity=".4"/>
+            <stop offset=".58" stop-color="#4678f0" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="planet" cx=".57" cy=".02" r="1.13">
+            <stop stop-color="#1a3272"/>
+            <stop offset=".16" stop-color="#0b1638"/>
+            <stop offset=".34" stop-color="#050a1b"/>
+        </radialGradient>
+    </defs>
+    <g clip-path="url(#window)">
+        <rect width="100" height="100" fill="url(#day)"/>
+        <circle cx="66" cy="59" r="100" fill="url(#sun)"/>
+        <circle cx="50" cy="144.7" r="85.5" fill="url(#air)"/>
+        <circle cx="50" cy="144.5" r="83.5" fill="url(#planet)"/>
+    </g>
+</svg>

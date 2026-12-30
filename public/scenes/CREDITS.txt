@@ -1,0 +1,37 @@
+Texture dei mondi 3D
+
+saturn.jpg, saturn-ring.png: Solar System Scope (https://www.solarsystemscope.com/textures/), licenza CC BY 4.0.
+milkyway.jpg: ricavata dalla mappa della Via Lattea di Solar System Scope (CC BY 4.0), senza le stelle e sfumata; le stelle le disegna src/three/stars.ts.
+earth-day.jpg: NASA Visible Earth, Blue Marble Next Generation (Reto Stockli, NASA Earth Observatory).
+earth-clouds.jpg: NASA Visible Earth.
+earth-night.jpg: NASA Earth Observatory, Black Marble 2016.
+mars.jpg: NASA/JPL-Caltech/ASU/MSSS, panorama Mastcam-Z PIA24663, ritagliato.
+moon.webp: NASA, Apollo 17, stazione 4 (Gene Cernan e Harrison Schmitt), pubblico dominio;
+  https://commons.wikimedia.org/wiki/File:089_Station_4,_Non-Crater_Portion,_High_Resolution.jpg
+  ritagliata lungo il profilo dei monti, senza le crocette di riferimento della fotocamera.
+sky.jpg: "Kloofendal 48d Partly Cloudy (Pure Sky)", Poly Haven, licenza CC0;
+  https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+  solo la fascia da 8 gradi sotto l'orizzonte a 60 sopra, con i colori schiariti.
+
+Le texture sono state ridimensionate e ricompresse per l'hub.
+
+Sfondi video aggiunti in data/wallpapers (Pexels, licenza Pexels, uso gratuito):
+foresta-autunno.mp4: https://www.pexels.com/video/drone-video-of-an-autumn-forest-at-sunset-13705319/
+bosco-al-mattino.mp4: https://www.pexels.com/video/sunlight-shining-through-trees-in-a-forest-19190654/
+alpi.mp4: https://www.pexels.com/video/drone-footage-of-mountains-10264379/
+tokyo-di-notte.mp4: https://www.pexels.com/video/tokyo-17981480/
+dune-al-tramonto.mp4: https://www.pexels.com/video/drone-footage-of-sand-dunes-8774553/
+
+Aggiunti il 27/11/2026, originale 4K più versione 1440p in data/wallpapers/1440p (Pexels, licenza Pexels, uso gratuito):
+aurora-boreale.mp4: https://www.pexels.com/video/northern-lights-timelapse-28492331/
+aurora-alle-lofoten.mp4: https://www.pexels.com/video/mountain-and-aurora-borealis-11860943/
+alba-sopra-le-nuvole.mp4: https://www.pexels.com/video/stunning-sunrise-above-the-clouds-aerial-view-33516525/
+vetta-tra-le-nuvole.mp4: https://www.pexels.com/video/majestic-mountain-top-view-above-clouds-33460019/
+tre-cime-di-lavaredo.mp4: https://www.pexels.com/video/low-clouds-over-the-three-peaks-of-lavaredo-italy-15708462/
+lago-alpino.mp4: https://www.pexels.com/video/stunning-aerial-view-of-mountain-lake-landscape-34623325/
+dolomiti.mp4: https://www.pexels.com/video/breathtaking-aerial-view-of-dolomites-34946657/
+tartaruga-marina.mp4: https://www.pexels.com/video/green-sea-turtle-19774062/
+metropoli-di-notte.mp4: https://www.pexels.com/video/aerial-view-of-city-skyline-at-night-36244310/
+
+Lo stesso giorno foresta-autunno, bosco-al-mattino, alpi, tokyo-di-notte e dune-al-tramonto sono passati all'originale 4K
+degli stessi video; i file di prima, a 1440p, sono ora le versioni leggere in data/wallpapers/1440p.

@@ -1,0 +1,508 @@
+.note {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    outline: 0;
+    touch-action: none;
+    user-select: none;
+    background-color: var(--ground);
+    background-image: radial-gradient(circle, rgba(21, 30, 48, 0.26) 1px, transparent 1.2px);
+}
+
+.note--pan {
+    cursor: grab;
+}
+
+.note--pan:active {
+    cursor: grabbing;
+}
+
+.note--text {
+    cursor: text;
+}
+
+.note--rect,
+.note--ellipse,
+.note--diamond,
+.note--arrow,
+.note--pen {
+    cursor: crosshair;
+}
+
+/* Permette di trovare la forma sotto la punta di una freccia mentre la si trascina. */
+.note--probing .note-handle,
+.note--probing .note-outline,
+.note--probing .note-el--line * {
+    pointer-events: none !important;
+}
+
+.note-world {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    transform-origin: 0 0;
+}
+
+.note-el {
+    position: absolute;
+}
+
+.note-el--line {
+    pointer-events: none;
+    top: 0;
+    left: 0;
+}
+
+.note-el__svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: visible;
+}
+
+.note-el--line .note-el__svg path {
+    pointer-events: none;
+}
+
+.note-el--line .note-el__svg .note-el__hit {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 16px;
+    stroke-linecap: round;
+    pointer-events: stroke;
+}
+
+/* Anche una forma vuota si prende dal centro: serve per scriverci dentro e agganciare le frecce. */
+.note-el__outline {
+    pointer-events: all;
+}
+
+.note-el__solid {
+    pointer-events: all;
+}
+
+.note-el--image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    box-shadow: 0 6px 22px rgba(21, 30, 48, 0.2);
+}
+
+.note-el--text {
+    min-height: 26px;
+}
+
+.note-el__label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.note-el__label .note-rich {
+    width: 100%;
+    pointer-events: none;
+}
+
+.note-el__label .note-rich[contenteditable="true"] {
+    pointer-events: auto;
+}
+
+.note-rich {
+    min-height: 1.45em;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--ink);
+    outline: 0;
+    overflow-wrap: anywhere;
+    cursor: default;
+}
+
+.note-el--shape .note-rich {
+    color: currentColor;
+}
+
+.note-rich[contenteditable="true"] {
+    cursor: text;
+    user-select: text;
+}
+
+.note-rich:empty::before {
+    content: attr(data-placeholder);
+    color: var(--ink-faint);
+}
+
+.note-rich h1,
+.note-rich h2,
+.note-rich h3 {
+    margin: 0.2em 0;
+    line-height: 1.2;
+}
+
+.note-rich h1 {
+    font-size: 30px;
+}
+
+.note-rich h2 {
+    font-size: 23px;
+}
+
+.note-rich h3 {
+    font-size: 18px;
+}
+
+.note-rich ul,
+.note-rich ol {
+    margin: 0.2em 0;
+    padding-left: 1.5em;
+    text-align: left;
+}
+
+.note-rich blockquote {
+    margin: 0.3em 0;
+    padding: 2px 0 2px 12px;
+    border-left: 3px solid var(--accent);
+    color: var(--ink-soft);
+}
+
+.note-rich hr {
+    margin: 10px 0;
+    border: 0;
+    border-top: 1.5px solid rgba(21, 30, 48, 0.6);
+}
+
+.note-rich .checklist {
+    padding-left: 0;
+    list-style: none;
+}
+
+.note-rich .checklist > li {
+    position: relative;
+    padding-left: 25px;
+}
+
+.note-rich .checklist > li::before {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: 0.26em;
+    width: 15px;
+    height: 15px;
+    border-radius: 4px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1.5px #6d9dbd;
+    cursor: pointer;
+}
+
+.note-rich .checklist > li[data-checked] {
+    color: #5f7d93;
+    text-decoration: line-through;
+}
+
+.note-rich .checklist > li[data-checked]::before {
+    background: var(--accent);
+    box-shadow: inset 0 0 0 1.5px #1683c4;
+}
+
+.note-rich .checklist > li[data-checked]::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 0.36em;
+    width: 5px;
+    height: 9px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(42deg);
+    pointer-events: none;
+}
+
+.note-outline {
+    position: absolute;
+    border: solid var(--accent);
+    border-radius: 3px;
+    pointer-events: none;
+}
+
+.note-handle {
+    position: absolute;
+    border: solid var(--accent);
+    border-radius: 3px;
+    background: #fff;
+}
+
+.note-handle--nw,
+.note-handle--se {
+    cursor: nwse-resize;
+}
+
+.note-handle--ne,
+.note-handle--sw {
+    cursor: nesw-resize;
+}
+
+.note-handle--point {
+    border-radius: 50%;
+    cursor: move;
+}
+
+.note-marquee {
+    position: absolute;
+    border: solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    pointer-events: none;
+}
+
+.note-empty {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: min(460px, 90%);
+    margin: 0;
+    text-align: center;
+    font-size: 16px;
+    color: var(--ink-soft);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.note-empty--error {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    pointer-events: auto;
+}
+
+.note-empty--error p {
+    margin: 0;
+}
+
+.note-toolbar,
+.note-props,
+.note-zoom,
+.note-slash {
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 8px 26px rgba(21, 30, 48, 0.18), 0 0 0 1px rgba(21, 30, 48, 0.34);
+}
+
+.note-toolbar {
+    position: absolute;
+    left: 50%;
+    top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 5px;
+    border-radius: 15px;
+    transform: translateX(-50%);
+}
+
+.note-toolbar > span {
+    width: 1px;
+    height: 22px;
+    margin: 0 4px;
+    background: rgba(21, 30, 48, 0.4);
+}
+
+.note-toolbar button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    color: var(--ink);
+    cursor: pointer;
+    background: none;
+}
+
+.note-toolbar button:hover {
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.note-toolbar button[aria-pressed="true"] {
+    color: var(--on-accent);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 60%, #fff), var(--accent));
+}
+
+.note-toolbar button:focus-visible,
+.note-props button:focus-visible,
+.note-zoom button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.note-toolbar svg {
+    width: 20px;
+    height: 20px;
+}
+
+.note-props {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 196px;
+    padding: 10px;
+    border-radius: 15px;
+}
+
+.note-props__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.note-props__row--actions {
+    padding-top: 8px;
+    border-top: 1px solid rgba(21, 30, 48, 0.3);
+}
+
+.note-props__row--actions button {
+    flex: 1;
+    padding: 5px 2px;
+    border: 0;
+    border-radius: 8px;
+    color: var(--ink);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    background: rgba(21, 30, 48, 0.14);
+}
+
+.note-props__row--actions button:hover {
+    background: color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+.note-swatch {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px rgba(21, 30, 48, 0.3);
+}
+
+.note-swatch--none {
+    background: linear-gradient(135deg, #fff 45%, #d4423a 45%, #d4423a 55%, #fff 55%);
+}
+
+.note-swatch[aria-pressed="true"] {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.note-width {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+    background: rgba(21, 30, 48, 0.12);
+}
+
+.note-width i {
+    display: block;
+    width: 24px;
+    border-radius: 3px;
+    background: var(--ink);
+}
+
+.note-width[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.note-zoom {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+.note-zoom i {
+    width: 1px;
+    height: 18px;
+    margin: 0 3px;
+    background: rgba(21, 30, 48, 0.4);
+}
+
+.note-zoom button {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 8px;
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    background: none;
+}
+
+.note-zoom button:hover {
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.note-zoom .note-zoom__value {
+    min-width: 50px;
+    font-size: 13px;
+}
+
+.note-save {
+    padding: 0 8px;
+    font-size: 12px;
+    color: var(--ink-soft);
+}
+
+.note-slash {
+    position: fixed;
+    z-index: 400;
+    width: 240px;
+    padding: 5px;
+    border-radius: 13px;
+}
+
+.note-slash button {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    width: 100%;
+    padding: 7px 9px;
+    border: 0;
+    border-radius: 9px;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    background: none;
+}
+
+.note-slash small {
+    font-size: 12px;
+    color: var(--ink-soft);
+}
+
+.note-slash button:hover,
+.note-slash__active {
+    background: color-mix(in srgb, var(--accent) 20%, transparent) !important;
+}

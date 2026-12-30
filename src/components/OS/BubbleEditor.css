@@ -1,0 +1,119 @@
+.bubble-editor__head {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 10px;
+}
+
+.bubble-editor__head .field {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.bubble-editor__preview {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(21, 30, 48, 0.05), 0 12px 24px -8px rgba(21, 30, 48, 0.34);
+}
+
+/* Lo stile scelto per la home, ricordato qui in piccolo. */
+.bubble-editor__preview--aria {
+    background: radial-gradient(circle, #ffffff 34%, #e4f1fc 62%, #a9d3f2 100%);
+}
+
+.bubble-editor__preview--icona {
+    background: none;
+    box-shadow: none;
+}
+
+.bubble-editor__preview--tessera {
+    border-radius: 26px;
+    background: linear-gradient(#ffffff, #eceff5);
+}
+
+.bubble-editor__preview--grafite {
+    background: radial-gradient(circle at 36% 14%, #4a5368, #2a3142 52%, #161b28);
+}
+
+.bubble-editor__preview--vetro {
+    background: linear-gradient(160deg, #dbe6f4, #b9c9e0);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7), 0 12px 24px -8px rgba(21, 30, 48, 0.34);
+}
+
+.bubble-editor__preview img {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 4px rgba(21, 30, 48, 0.24));
+}
+
+.bubble-editor__preview--icona img {
+    width: 96px;
+    height: 96px;
+}
+
+.bubble-editor__icons h3 {
+    margin: 18px 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.bubble-editor__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+    gap: 5px;
+}
+
+.bubble-editor__grid button {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: 8px;
+    border: 0;
+    border-radius: 15px;
+    cursor: pointer;
+    background: none;
+    transition: background-color 0.12s ease;
+}
+
+.bubble-editor__grid button:hover {
+    background: rgba(21, 30, 48, 0.06);
+}
+
+.bubble-editor__grid button[aria-checked="true"] {
+    background: var(--accent-wash);
+    box-shadow: inset 0 0 0 2px var(--accent-strong);
+}
+
+.bubble-editor__grid button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.bubble-editor__grid img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.2s var(--spring);
+}
+
+.dialog__spacer {
+    flex: 1;
+}
+
+.bubble-editor__grid button:hover img {
+    transform: scale(1.1);
+}
+
+/* Le icone disegnate per l'hub vengono prima e un po' più grandi: sono quelle da cui si sceglie più spesso. */
+.bubble-editor__icons section:first-child .bubble-editor__grid {
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+}

@@ -1,0 +1,343 @@
+/*
+ * Porcellana, smalto e acciaio: superfici chiare e fredde, comandi lucidi, grigi con una punta di blu.
+ * Ogni colore neutro dell'hub sta qui: chi ne ha bisogno prende la variabile, non un esadecimale.
+ */
+:root {
+    --room: #0b1626;
+
+    --ink: #151a23;
+    --ink-soft: #5a6372;
+    --ink-faint: #8a93a2;
+
+    --card: #ffffff;
+    --ground: #f2f4f8;
+    --well: #eef1f6;
+    --well-deep: #e2e7ee;
+    --hairline: #e6eaf0;
+    --hairline-strong: #c6cdd8;
+    --line: rgba(21, 30, 48, 0.09);
+
+    --danger: #e0483e;
+    --danger-ink: #b3261e;
+
+    --accent: #45bdf0;
+    --on-accent: #151a23;
+    /* Un tema grigio renderebbe i pulsanti principali spenti: App.tsx mette qui una versione che si fa vedere. */
+    --accent-strong: #45bdf0;
+    --on-accent-strong: #151a23;
+    --accent-wash: color-mix(in srgb, var(--accent) 16%, #fff);
+
+    --shadow-card: 0 0 0 1px rgba(21, 30, 48, 0.055), 0 1px 2px rgba(21, 30, 48, 0.04), 0 12px 24px -16px rgba(21, 30, 48, 0.2);
+    --shadow-float: 0 0 0 1px rgba(21, 30, 48, 0.07), 0 2px 6px rgba(21, 30, 48, 0.08), 0 18px 44px -8px rgba(21, 30, 48, 0.28);
+    --shadow-button: 0 0 0 1px rgba(21, 30, 48, 0.1), 0 1px 2px rgba(21, 30, 48, 0.09), inset 0 1px 0 #fff;
+
+    --body: "Onest Variable", "Segoe UI", sans-serif;
+    --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --glide: cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background: var(--room);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+button {
+    font-family: inherit;
+}
+
+b,
+strong,
+h1,
+h2,
+h3 {
+    font-weight: 600;
+}
+
+::selection {
+    background: color-mix(in srgb, var(--accent) 34%, transparent);
+}
+
+/* --fill è la parte colorata: la imposta chi usa il cursore, in base al valore. */
+input[type="range"] {
+    appearance: none;
+    height: 24px;
+    margin: 0;
+    background: none;
+    cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent-strong) var(--fill, 0%), var(--well-deep) var(--fill, 0%));
+    box-shadow: inset 0 1px 2px rgba(21, 30, 48, 0.14);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    margin-top: -7px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #ffffff, #eef1f6);
+    box-shadow: 0 0 0 1px rgba(21, 30, 48, 0.1), 0 2px 6px rgba(21, 30, 48, 0.26), inset 0 1px 0 #fff;
+    transition: scale 0.16s ease;
+}
+
+input[type="range"]:active::-webkit-slider-thumb {
+    scale: 1.12;
+}
+
+input[type="range"]:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+input[type="range"]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+/* L'interruttore: una casella vera, con la forma di un interruttore. */
+.switch {
+    position: relative;
+    flex: none;
+    appearance: none;
+    width: 46px;
+    height: 28px;
+    margin: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    background: var(--well-deep);
+    box-shadow: inset 0 1px 3px rgba(21, 30, 48, 0.18);
+    transition: background-color 0.2s ease;
+}
+
+.switch::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #ffffff, #eef1f6);
+    box-shadow: 0 1px 4px rgba(21, 30, 48, 0.3);
+    transition: transform 0.24s var(--glide);
+}
+
+.switch:checked {
+    background: var(--accent-strong);
+}
+
+.switch:checked::before {
+    transform: translateX(18px);
+}
+
+.switch:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.glyph {
+    display: block;
+    flex: none;
+    width: 20px;
+    height: 20px;
+}
+
+.gel-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 11px;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 550;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    background: linear-gradient(180deg, #ffffff, #f6f8fb);
+    box-shadow: var(--shadow-button);
+    transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.gel-button .glyph {
+    width: 17px;
+    height: 17px;
+    color: var(--ink-soft);
+}
+
+.gel-button:hover:not(:disabled) {
+    background: #ffffff;
+    box-shadow: 0 0 0 1px rgba(21, 30, 48, 0.16), 0 4px 10px -2px rgba(21, 30, 48, 0.16), inset 0 1px 0 #fff;
+}
+
+.gel-button:active:not(:disabled) {
+    transform: scale(0.975);
+}
+
+.gel-button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.gel-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Smalto: un filo di luce in alto, il colore pieno, un'ombra dello stesso colore. */
+.gel-button--primary {
+    color: var(--on-accent-strong);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent-strong) 84%, #fff), var(--accent-strong) 62%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        0 0 0 1px color-mix(in srgb, var(--accent-strong) 90%, #000),
+        0 6px 14px -4px color-mix(in srgb, var(--accent-strong) 55%, transparent);
+}
+
+.gel-button--primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent-strong) 76%, #fff), color-mix(in srgb, var(--accent-strong) 94%, #fff) 62%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        0 0 0 1px color-mix(in srgb, var(--accent-strong) 90%, #000),
+        0 9px 18px -4px color-mix(in srgb, var(--accent-strong) 60%, transparent);
+}
+
+.gel-button--primary .glyph {
+    color: inherit;
+}
+
+.gel-button--danger,
+.gel-button--danger:hover:not(:disabled) {
+    color: #fff;
+    background: linear-gradient(180deg, #ea655b, var(--danger) 62%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 0 1px #c43a31, 0 6px 14px -4px rgba(200, 50, 40, 0.5);
+}
+
+.gel-button--quiet-danger {
+    color: var(--danger-ink);
+}
+
+/*
+ * Il selettore a pillola. La tessera bianca scorre da una voce all'altra: è agganciata alla voce scelta,
+ * quindi nessuno deve misurare niente. Dove l'aggancio non c'è, la tessera sta semplicemente sulla voce.
+ */
+.segmented {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 13px;
+    background: color-mix(in srgb, var(--well-deep) 78%, #fff);
+    box-shadow: inset 0 1px 2px rgba(21, 30, 48, 0.1), inset 0 0 0 1px rgba(21, 30, 48, 0.03);
+    anchor-scope: --segment;
+}
+
+.segmented button {
+    position: relative;
+    z-index: 1;
+    padding: 6px 16px;
+    border: 0;
+    border-radius: 10px;
+    color: var(--ink-soft);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    background: none;
+    transition: color 0.15s ease;
+}
+
+.segmented button:hover {
+    color: var(--ink);
+}
+
+.segmented button[aria-selected="true"],
+.segmented button[aria-pressed="true"] {
+    color: var(--ink);
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(21, 30, 48, 0.05), 0 1px 2px rgba(21, 30, 48, 0.1), 0 4px 10px -4px rgba(21, 30, 48, 0.2);
+}
+
+.segmented button:focus-visible {
+    outline: 2px solid var(--accent);
+}
+
+@supports (anchor-scope: --segment) {
+    .segmented button[aria-selected="true"],
+    .segmented button[aria-pressed="true"] {
+        anchor-name: --segment;
+        background: none;
+        box-shadow: none;
+    }
+
+    .segmented::before {
+        content: "";
+        position: absolute;
+        position-anchor: --segment;
+        top: anchor(top);
+        left: anchor(left);
+        width: anchor-size(width);
+        height: anchor-size(height);
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 0 0 1px rgba(21, 30, 48, 0.05), 0 1px 2px rgba(21, 30, 48, 0.1), 0 4px 10px -4px rgba(21, 30, 48, 0.2);
+        transition: left 0.28s var(--glide), width 0.28s var(--glide);
+    }
+}
+
+.segmented--small button {
+    padding: 4px 11px;
+    font-size: 13px;
+}
+
+.app-error {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 72px;
+    z-index: 1100;
+    width: min(560px, calc(100vw - 32px));
+    margin: 0 auto;
+    padding: 13px 18px;
+    border-radius: 16px;
+    font-size: 15px;
+    background: #fff;
+    box-shadow: var(--shadow-float), 0 0 0 2px var(--danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .segmented::before,
+    .switch::before {
+        transition: none;
+    }
+}

@@ -1,0 +1,355 @@
+.settings {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.settings__panel {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 4px 26px 28px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(21, 30, 48, 0.22) transparent;
+}
+
+.settings__panel > * {
+    flex: none;
+}
+
+.settings__card {
+    min-width: 0;
+    padding: 18px 20px 20px;
+    border-radius: 20px;
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+}
+
+.settings__card h2,
+.settings__heading {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 14px;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+}
+
+.settings__heading {
+    margin: 8px 4px 0;
+}
+
+.settings__heading small {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-soft);
+}
+
+.settings__themes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Ogni colore è una goccia di smalto. */
+.settings__theme,
+.settings__custom {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    background: radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 42%), radial-gradient(circle at 50% 110%, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0) 60%), var(--swatch);
+    box-shadow: inset 0 0 0 1px rgba(21, 30, 48, 0.12), 0 4px 8px -3px color-mix(in srgb, var(--swatch, #888) 70%, transparent);
+    transition: transform 0.22s var(--spring), box-shadow 0.15s ease;
+}
+
+.settings__theme:hover,
+.settings__custom:hover {
+    transform: scale(1.1);
+}
+
+.settings__theme[aria-pressed="true"],
+.settings__custom--chosen {
+    box-shadow: inset 0 0 0 1px rgba(21, 30, 48, 0.12), 0 0 0 3px #fff, 0 0 0 5px var(--ink);
+}
+
+.settings__theme:focus-visible,
+.settings__custom:focus-within {
+    outline: 2px solid var(--ink);
+    outline-offset: 5px;
+}
+
+.settings__custom {
+    display: block;
+    overflow: hidden;
+    background: radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 42%), conic-gradient(#ef5a50, #f2c230, #4fbf5c, #45bdf0, #9a5cf0, #ef5a50);
+}
+
+.settings__custom input {
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.settings__line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 44px;
+    font-size: 15px;
+}
+
+.settings__line + .settings__line {
+    margin-top: 6px;
+}
+
+.settings__line input[type="range"] {
+    width: min(230px, 52%);
+}
+
+.settings__wallpapers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(228px, 1fr));
+    gap: 14px;
+}
+
+/* I mondi sono cinque: una riga sola, senza l'ultimo da solo a capo. */
+.settings__wallpapers--worlds {
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+
+/* Sei stili: due righe piene da tre. */
+.settings__wallpapers--bubbles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.settings__wallpaper {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 18px;
+    color: #fff;
+    cursor: pointer;
+    background: #141c2b;
+    box-shadow: 0 0 0 1px rgba(21, 30, 48, 0.1), 0 10px 22px -12px rgba(21, 30, 48, 0.45);
+    transition: box-shadow 0.15s ease;
+}
+
+.settings__wallpaper img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    transition: transform 0.5s var(--glide);
+}
+
+.settings__wallpaper:hover img {
+    transform: scale(1.05);
+}
+
+/* Il nome sta sull'immagine: la sfumatura sotto lo tiene leggibile su qualunque sfondo. */
+.settings__wallpaper span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 34px 14px 11px;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(180deg, rgba(8, 12, 22, 0), rgba(8, 12, 22, 0.62));
+}
+
+.settings__wallpaper[aria-pressed="true"] {
+    box-shadow: 0 0 0 3px var(--ground), 0 0 0 6px var(--accent-strong), 0 14px 26px -8px rgba(21, 30, 48, 0.5);
+}
+
+.settings__wallpaper i {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    color: var(--on-accent-strong);
+    background: var(--accent-strong);
+    box-shadow: 0 0 0 2px #fff, 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+.settings__wallpaper i svg {
+    width: 14px;
+    height: 14px;
+}
+
+.settings__wallpaper:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 7px;
+}
+
+.settings__wallpaper--add {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 8px;
+    color: var(--ink-soft);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 550;
+    background: none;
+    box-shadow: inset 0 0 0 1.5px var(--hairline-strong);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.settings__wallpaper--add:hover {
+    color: var(--ink);
+    background: #fff;
+}
+
+.settings__wallpaper--add .glyph {
+    width: 26px;
+    height: 26px;
+}
+
+.settings__note {
+    margin: 2px 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+}
+
+.settings__list {
+    margin: 0;
+    padding: 6px 0;
+    list-style: none;
+    border-radius: 20px;
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+}
+
+.settings__list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-left: 20px;
+    padding: 10px 18px 10px 0;
+    font-size: 15px;
+}
+
+.settings__list li + li {
+    border-top: 1px solid var(--line);
+}
+
+.settings__bubble {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 14px;
+    font-weight: 600;
+}
+
+.settings__bubble small {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-soft);
+}
+
+.settings__bubble img {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 3px rgba(21, 30, 48, 0.18));
+}
+
+.settings__list-actions {
+    display: flex;
+    flex: none;
+    gap: 8px;
+}
+
+.settings__add {
+    align-self: flex-start;
+}
+
+.settings__sounds {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.settings__sound {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 14px 16px;
+    border: 0;
+    border-radius: 15px;
+    font: inherit;
+    text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+    background: var(--well);
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.settings__sound:hover:not(:disabled) {
+    background: var(--well-deep);
+}
+
+.settings__sound span {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+}
+
+.settings__sound[aria-pressed="true"] {
+    background: var(--accent-wash);
+    box-shadow: inset 0 0 0 2px var(--accent-strong);
+}
+
+.settings__sound:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.settings__sound:disabled {
+    cursor: default;
+    opacity: 0.55;
+}
+
+.settings__tries {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+@media (max-width: 720px) {
+    .settings__sounds,
+    .settings__wallpapers--bubbles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .settings__panel {
+        padding: 6px 14px 20px;
+    }
+}

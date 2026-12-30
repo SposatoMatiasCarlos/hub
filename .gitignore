@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Dati personali: non devono mai finire su git
+/data/
+/vault/
+.env*
+
+# Render intermedi delle icone
+/tools/icone/out/
+__pycache__/

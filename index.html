@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="theme-color" content="#f4f8fc"/>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+    <link rel="stylesheet" href="/src/boot/boot.css"/>
+    <script>
+        // I colori dell'ultima sala, prima che si dipinga qualcosa: li salva src/boot/boot.ts.
+        try {
+            const room = JSON.parse(localStorage.getItem("hub-boot"));
+            for (const name in room) document.documentElement.style.setProperty(name, room[name]);
+        } catch {}
+    </script>
+    <title>Hub</title>
+</head>
+<body>
+<div class="boot" id="boot" role="status" aria-label="Avvio dell'hub">
+    <div class="boot__room"></div>
+    <div class="boot__window" aria-hidden="true">
+        <div class="boot__view"><i class="boot__day"></i><i class="boot__sun"></i><i class="boot__air"></i><i class="boot__planet"></i></div>
+    </div>
+    <p class="boot__line">Ancora un momento…</p>
+</div>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

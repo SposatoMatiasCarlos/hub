@@ -1,0 +1,245 @@
+.home {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.home--dragging,
+.home--dragging * {
+    cursor: grabbing !important;
+}
+
+.home__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.bubble {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    transform-origin: 0 0;
+}
+
+.bubble__hit {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+    outline: 0;
+}
+
+.bubble__hit:focus-visible {
+    box-shadow: 0 0 0 3px var(--accent), 0 0 26px color-mix(in srgb, var(--accent) 65%, transparent);
+}
+
+/* Il nome è disegnato sulla bolla: qui resta solo per chi usa un lettore di schermo. */
+.bubble__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.bubble__remove {
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+    /* Resta della stessa misura qualunque sia la scala della bolla. */
+    scale: var(--inverse, 1);
+    background: linear-gradient(180deg, #ee7469, var(--danger) 62%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 0 2px #fff, 0 5px 12px rgba(90, 14, 8, 0.45);
+    animation: remove-in 0.28s var(--spring);
+}
+
+.bubble__remove:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.bubble__remove svg {
+    width: 14px;
+    height: 14px;
+}
+
+.home__edit-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 22px;
+    z-index: 200;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: fit-content;
+    max-width: calc(100vw - 32px);
+    margin-inline: auto;
+    padding: 10px 11px 10px 22px;
+    border-radius: 21px;
+    font-size: 14px;
+    cursor: default;
+    background: linear-gradient(180deg, #ffffff, #f4f6f9);
+    box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(4, 10, 26, 0.06), 0 22px 46px -8px rgba(4, 10, 26, 0.55);
+    animation: remove-in 0.3s var(--spring);
+}
+
+.activity {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 150;
+    width: 296px;
+    padding: 16px 8px 9px;
+    border-radius: 26px;
+    color: var(--ink);
+    cursor: default;
+    background: linear-gradient(170deg, #ffffff, #f0f3f7);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), 0 0 0 1px rgba(4, 10, 26, 0.06), 0 26px 54px -10px rgba(4, 10, 26, 0.6);
+    animation: panel-in 0.4s var(--glide) 0.3s backwards;
+}
+
+.activity h2 {
+    margin: 0 14px 8px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.activity p {
+    margin: 4px 10px 8px;
+    font-size: 14px;
+}
+
+.activity ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.activity button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 7px 12px 7px 9px;
+    border: 0;
+    border-radius: 17px;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    background: none;
+    transition: background-color 0.12s ease;
+}
+
+.activity button:hover {
+    background: rgba(21, 30, 48, 0.07);
+}
+
+.activity button:focus-visible {
+    outline: 2px solid var(--accent);
+}
+
+.activity__icon {
+    display: block;
+    flex: none;
+    width: 38px;
+    height: 38px;
+}
+
+.activity__icon img,
+.activity__icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.activity__text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.activity__text strong {
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 550;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.activity__text small {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+}
+
+@media (max-height: 800px) {
+    .activity li:nth-child(n + 3) {
+        display: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .activity {
+        display: none;
+    }
+
+    .home__edit-bar {
+        border-radius: 22px;
+        padding: 12px;
+    }
+
+    .home__edit-bar span {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@keyframes panel-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+@keyframes remove-in {
+    from {
+        opacity: 0;
+        scale: 0.6;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bubble__remove,
+    .home__edit-bar,
+    .activity {
+        animation: none;
+    }
+}

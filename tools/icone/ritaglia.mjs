@@ -1,0 +1,19 @@
+// Ritaglia ogni render attorno a ciò che si vede, in un quadrato con un filo di margine, e lo porta a 320 punti:
+// dentro una bolla l'icona ne occupa meno di 290. uso: node ritaglia.mjs <cartella render> <cartella uscita>
+import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib";
+const [,, src, dst]=process.argv; fs.mkdirSync(dst,{recursive:true});
+const crcT=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0;});
+const crc=b=>{let c=0xffffffff;for(const x of b)c=crcT[(c^x)&255]^(c>>>8);return (c^0xffffffff)>>>0;};
+function decode(f){const b=fs.readFileSync(f);let p=8,w,h,ct,bd;const id=[];while(p<b.length){const n=b.readUInt32BE(p),t=b.toString("latin1",p+4,p+8),d=b.subarray(p+8,p+8+n);if(t==="IHDR"){w=d.readUInt32BE(0);h=d.readUInt32BE(4);bd=d[8];ct=d[9];if(d[12])throw Error("interlacciato");}if(t==="IDAT")id.push(d);p+=12+n;}
+ if(bd!==8||ct!==6)throw Error(f+" non RGBA8");const r=zlib.inflateSync(Buffer.concat(id)),o=Buffer.alloc(w*h*4),s=w*4;for(let y=0;y<h;y++){const f=r[y*(s+1)];for(let x=0;x<s;x++){const v=r[y*(s+1)+1+x],a=x>3?o[y*s+x-4]:0,u=y?o[(y-1)*s+x]:0,c=x>3&&y?o[(y-1)*s+x-4]:0;let q=0;if(f===1)q=a;else if(f===2)q=u;else if(f===3)q=(a+u)>>1;else if(f===4){const e=a+u-c,A=Math.abs(e-a),B=Math.abs(e-u),C=Math.abs(e-c);q=A<=B&&A<=C?a:B<=C?u:c;}o[y*s+x]=(v+q)&255;}}return {w,h,o};}
+function encode(f,w,h,o){const s=w*4,r=Buffer.alloc((s+1)*h);for(let y=0;y<h;y++){let best=null,bs=Infinity;for(const t of [0,1,2,4]){const l=Buffer.alloc(s+1);l[0]=t;let sum=0;for(let x=0;x<s;x++){const a=x>3?o[y*s+x-4]:0,u=y?o[(y-1)*s+x]:0,c=x>3&&y?o[(y-1)*s+x-4]:0;let q=0;if(t===1)q=a;else if(t===2)q=u;else if(t===4){const e=a+u-c,A=Math.abs(e-a),B=Math.abs(e-u),C=Math.abs(e-c);q=A<=B&&A<=C?a:B<=C?u:c;}const v=(o[y*s+x]-q)&255;l[x+1]=v;sum+=v<128?v:256-v;}if(sum<bs){bs=sum;best=l;}}best.copy(r,y*(s+1));}
+ const ch=(t,d)=>{const b=Buffer.alloc(12+d.length);b.writeUInt32BE(d.length,0);b.write(t,4,"latin1");d.copy(b,8);b.writeUInt32BE(crc(b.subarray(4,8+d.length)),8+d.length);return b;};
+ const ih=Buffer.alloc(13);ih.writeUInt32BE(w,0);ih.writeUInt32BE(h,4);ih[8]=8;ih[9]=6;fs.writeFileSync(f,Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),ch("IHDR",ih),ch("IDAT",zlib.deflateSync(r,{level:9})),ch("IEND",Buffer.alloc(0))]));}
+const box=({w,h,o})=>{let a=w,b=h,c=0,d=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(o[(y*w+x)*4+3]>12){a=Math.min(a,x);c=Math.max(c,x);b=Math.min(b,y);d=Math.max(d,y);}return [a,b,c,d];};
+const SIZE=320;
+// media delle aree, con i colori pesati per l'opacità: i bordi non prendono aloni scuri
+function shrink(o,side){const k=side/SIZE,r=Buffer.alloc(SIZE*SIZE*4);for(let y=0;y<SIZE;y++)for(let x=0;x<SIZE;x++){const x0=x*k,x1=x0+k,y0=y*k,y1=y0+k;let R=0,G=0,B=0,A=0,W=0;for(let v=Math.floor(y0);v<y1&&v<side;v++){const h=Math.min(v+1,y1)-Math.max(v,y0);for(let u=Math.floor(x0);u<x1&&u<side;u++){const w=h*(Math.min(u+1,x1)-Math.max(u,x0)),i=(v*side+u)*4,a=o[i+3]*w;R+=o[i]*a;G+=o[i+1]*a;B+=o[i+2]*a;A+=a;W+=w;}}const j=(y*SIZE+x)*4;if(A>0){r[j]=R/A;r[j+1]=G/A;r[j+2]=B/A;r[j+3]=A/W;}}return r;}
+const boxes={};for(const f of fs.readdirSync(src).filter(f=>f.endsWith(".png")).sort((a,b)=>path.basename(a,".png")<path.basename(b,".png")?-1:1)){const n=path.basename(f,".png");const img=decode(path.join(src,f));const b=n==="cartella-tinta"?boxes.cartella:box(img);boxes[n]=b;
+ const side=Math.round(Math.max(b[2]-b[0],b[3]-b[1])*1.06),cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,x0=Math.round(cx-side/2),y0=Math.round(cy-side/2),o=Buffer.alloc(side*side*4);
+ for(let y=0;y<side;y++)for(let x=0;x<side;x++){const X=x+x0,Y=y+y0;if(X<0||Y<0||X>=img.w||Y>=img.h)continue;img.o.copy(o,(y*side+x)*4,(Y*img.w+X)*4,(Y*img.w+X)*4+4);}
+ encode(path.join(dst,`hub-${n}.png`),SIZE,SIZE,shrink(o,side));console.log(n,side,Math.round(fs.statSync(path.join(dst,`hub-${n}.png`)).size/1024)+"K");}

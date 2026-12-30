@@ -1,0 +1,22 @@
+.world {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: #071a33;
+}
+
+.world canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+}
+
+.world__error {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 32px;
+    color: #fff;
+    text-align: center;
+}
